@@ -1,0 +1,14 @@
+{
+  "name": "marketing-hub",
+  "private": true,
+  "packageManager": "pnpm@8",
+  "scripts": {
+    "dev:web": "pnpm --filter @marketing-hub/web dev",
+    "dev:api": "bash -lc 'if [ -x apps/api/.venv/bin/python ]; then apps/api/.venv/bin/python -m uvicorn apps.api.main:app --host 0.0.0.0 --port 8000 --reload; else python3 -m uvicorn apps.api.main:app --host 0.0.0.0 --port 8000 --reload; fi'",
+    "dev:all": "concurrently -k -n web,api -c blue,green \"pnpm --filter @marketing-hub/web dev\" \"pnpm dev:api\"",
+    "postinstall": "bash scripts/install_api.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
