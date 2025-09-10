@@ -1,0 +1,21 @@
+FROM node:20-alpine
+
+WORKDIR /workspace
+
+# Enable corepack to use the pinned pnpm from packageManager
+RUN corepack enable
+
+# Pre-copy only manifests for better build caching
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml /workspace/
+COPY apps/web/package.json /workspace/apps/web/package.json
+COPY packages/ui/package.json /workspace/packages/ui/package.json
+
+# Install workspace deps
+RUN pnpm install --ignore-scripts
+
+# Copy the rest (compose will also mount for live dev)
+COPY . /workspace
+
+EXPOSE 5173
+
+# Default command provided by docker-compose.yml

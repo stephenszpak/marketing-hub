@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-quer
 import './index.css';
 import { Button } from '@marketing-hub/ui';
 import { Line, LineChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
+import AAReportPage from './pages/AAReport';
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,11 @@ function Home() {
       if (!res.ok) throw new Error('Failed');
       return res.json();
     },
+    // Fetch once on mount; no recurring refetches
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    retry: false,
   });
   return (
     <div className="min-h-screen bg-neutral-300 text-neutral-0">
@@ -36,6 +42,7 @@ function Home() {
           <nav className="space-x-4">
             <Link to="/" className="hover:underline">Home</Link>
             <Link to="/chart" className="hover:underline">Chart</Link>
+            <Link to="/aa-report" className="hover:underline">AA Report</Link>
           </nav>
         </div>
       </header>
@@ -86,6 +93,7 @@ function ChartPage() {
 const router = createBrowserRouter([
   { path: '/', element: <Home /> },
   { path: '/chart', element: <ChartPage /> },
+  { path: '/aa-report', element: <AAReportPage /> },
 ]);
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

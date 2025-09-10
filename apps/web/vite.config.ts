@@ -10,7 +10,10 @@ export default defineConfig({
     },
   },
   server: {
+    // Ensure the dev server is reachable from the host when running in Docker
+    host: true,
     port: 5173,
+    // Keep the exact port, don't auto-increment
+    strictPort: true,
   },
 });
-
